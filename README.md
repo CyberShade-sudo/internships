@@ -35,7 +35,6 @@ Samba (SMB)
 
 MySQL
 
-📸 [Insert screenshots of Nmap scans here]
 
 🔹 5️⃣ Enumeration
 Tools used:
@@ -59,8 +58,6 @@ Telnet: Provided system login prompt
 HTTP: Apache HTTPD (with /webdav endpoint)
 
 MySQL: Accessible with weak credentials
-
-📸 [Insert enumeration screenshots here]
 
 🔹 6️⃣ Vulnerability Identification
 Vulnerabilities targeted:
@@ -107,8 +104,6 @@ Multiple shells gained.
 One meterpreter session established.
 
 Database access obtained.
-
-📸 [Insert exploitation screenshots here]
 
 🔹 8️⃣ Conclusion
 Successfully exploited multiple services (FTP, SMB, Telnet, HTTP, MySQL).

@@ -1,136 +1,125 @@
-# Penetration Testing Report
 
-## 🔹 Introduction
-This project involved performing a penetration test on a vulnerable machine within a controlled lab environment.  
-The objective was to simulate real-world attack scenarios by scanning for open ports, enumerating services, identifying vulnerabilities, and exploiting them to gain access.  
+## 📑 Table of Contents
+1. [Introduction](#introduction)
+2. [Recon & Scanning Results](#recon--scanning-results)
+3. [Enumeration](#5️⃣-enumeration)
+4. [Vulnerability Identification](#6️⃣-vulnerability-identification)
+5. [Exploitation Summary](#7️⃣-exploitation-summary)
+6. [Conclusion](#8️⃣-conclusion)
+7. [Reflection](#9️⃣-reflection)
+8. [Screenshots](#screenshots)
 
 ---
 
-## 🔹 4️⃣ Recon & Scanning Results
+## Introduction
+This project demonstrates the exploitation of **Metasploitable2**, a deliberately vulnerable Linux virtual machine commonly used for penetration testing practice.  
+The objective was to perform reconnaissance, enumeration, vulnerability identification, and exploitation of exposed services to gain system access and document the process.  
 
-**Commands used:**
+---
+
+## Recon & Scanning Results
+**Commands used:**  
 ```bash
-nmap -sV -A 192.168.1.105
+nmap -sV -A -T4 192.168.1.105
 Open ports found:
 
-21/tcp - FTP
+21 (FTP)
 
-23/tcp - Telnet
+22 (SSH)
 
-80/tcp - HTTP
+23 (Telnet)
 
-139/tcp, 445/tcp - SMB
+80 (HTTP)
 
-3306/tcp - MySQL
+139, 445 (SMB)
+
+3306 (MySQL)
 
 Services identified:
 
-FTP (vsftpd)
+ProFTPD 1.3.1
 
-Telnet
+Apache 2.2.8
 
-Apache HTTPD
+Samba smbd 3.0.20
 
-Samba (SMB)
+MySQL 5.0.51a
 
-MySQL
+📸 Screenshot of Nmap scan:
 
-
-🔹 5️⃣ Enumeration
+5️⃣ Enumeration
 Tools used:
 
-Nmap (service/version detection)
+Enum4linux
 
-Enum4linux (SMB enumeration)
+Nikto
 
-Telnet (manual banner grabbing)
+Gobuster
 
-MySQL client (manual login attempts)
+Manual service checks
 
-Service banners & versions:
+Service banners and versions:
 
-FTP: vsftpd
+FTP: ProFTPD 1.3.1
 
-SMB: Samba (specific version identified)
+SMB: Samba smbd 3.0.20
 
-Telnet: Provided system login prompt
+HTTP: Apache 2.2.8 (Ubuntu)
 
-HTTP: Apache HTTPD (with /webdav endpoint)
+MySQL: MySQL 5.0.51a-3ubuntu5
 
-MySQL: Accessible with weak credentials
+📸 Example Screenshot:
 
-🔹 6️⃣ Vulnerability Identification
+6️⃣ Vulnerability Identification
 Vulnerabilities targeted:
 
-FTP: Anonymous login allowed.
+FTP Backdoor (CVE-2010-4221)
 
-SMB: Vulnerable Samba version (exploitable).
+SMB Vulnerability (Samba 3.0.20 exploit)
 
-Telnet: Weak access control, enabled plaintext login.
+Telnet weak authentication
 
-HTTP: WebDAV misconfiguration led to file upload.
+HTTP WebDAV vulnerability
 
-MySQL: Weak credentials allowed login.
+MySQL weak password authentication
 
-References:
+7️⃣ Exploitation Summary
+Exploits used & results:
 
-CVE-2007-2447 (Samba remote code execution).
+FTP: Gained shell access through ProFTPD backdoor
 
-Known WebDAV upload exploitation methods.
+SMB: Remote code execution via Samba exploit
 
-🔹 7️⃣ Exploitation Summary
-Exploits performed:
+Telnet: Weak credentials allowed login
 
-FTP – Logged in with anonymous access → accessed system files.
+HTTP: WebDAV exploit with Meterpreter session
 
-SMB – Exploited Samba CVE-2007-2447 using Metasploit → obtained remote shell.
+MySQL: Logged into MySQL shell with weak credentials
 
-Telnet – Connected and retrieved sensitive system information.
+📸 Screenshot of Meterpreter shell:
 
-HTTP – Used Metasploit WebDAV module → gained meterpreter session.
+8️⃣ Conclusion
+The engagement demonstrated multiple high-severity vulnerabilities in Metasploitable2.
+Successful exploitation led to remote system access via several services.
+Overall risk level: Critical.
 
-MySQL – Gained access to the database shell via a weak password.
+9️⃣ Reflection
+What I learned:
 
-Tools/Modules used:
+Importance of systematic enumeration
 
-Metasploit Framework (msfconsole)
+How misconfigured/weak services lead to complete compromise
 
-Manual client tools (ftp, telnet, mysql)
-
-Outcome:
-
-Multiple shells gained.
-
-One meterpreter session established.
-
-Database access obtained.
-
-🔹 8️⃣ Conclusion
-Successfully exploited multiple services (FTP, SMB, Telnet, HTTP, MySQL).
-
-Achieved remote access and data exposure.
-
-Risk level: Critical — system is highly vulnerable and easily compromised.
-
-🔹 9️⃣ Reflection
-Learnings:
-
-How to perform service enumeration effectively.
-
-How known CVEs can be chained for privilege escalation.
-
-Importance of securing default services (FTP, Telnet, SMB, MySQL).
+Practical use of Metasploit and manual testing
 
 Challenges faced:
 
-Some exploits failed due to connection issues.
+Some exploits required adjusting payloads
 
-Needed to try multiple approaches for persistence.
+Encountered SSL/TLS errors with MySQL before gaining access
 
-Improvements for next time:
+Future improvements:
 
-Automate parts of enumeration with scripts.
+Automate enumeration with scripts
 
-Use password-cracking tools (Hydra, John) for deeper MySQL/Telnet testing.
-
-Document screenshots in real-time to save reporting effort.
+Perform privilege escalation to root for full control
